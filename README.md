@@ -70,3 +70,50 @@ ONBUILD COPY . /app
 # Set user
 USER nginx
 # USER sets which user will run the container processes.
+# Build Docker image
+docker build -t basics-docker .
+
+# List all images
+docker images
+
+# Run a container in detached mode, mapping host port 8080 to container port 80
+docker run -d -p 8080:80 basics-docker
+
+# List running containers
+docker ps
+
+# List all containers (including stopped)
+docker ps -a
+
+# View container logs
+docker logs <container_id>
+
+# Open an interactive shell inside a running container
+docker exec -it <container_id> /bin/bash
+
+# Inspect detailed metadata of a container
+docker inspect <container_id>
+
+# Stop a running container
+docker stop <container_id>
+
+# Start a stopped container
+docker start <container_id>
+
+# Restart a container
+docker restart <container_id>
+
+# Remove a container
+docker rm <container_id>
+
+# Remove an image
+docker rmi <image_id>
+
+# List Docker networks
+docker network ls
+
+# List Docker volumes
+docker volume ls
+
+# Clean up unused Docker resources
+docker system prune
