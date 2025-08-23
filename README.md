@@ -1,15 +1,14 @@
 # Basics-docker
-This module contains the basic commands of docker which were used to build docker files
-# Basics-docker
 
-This repository demonstrates **fundamental Docker concepts**, Dockerfile instructions, and container management commands with practical examples.
+This module contains the basic commands of Docker which were used to build Dockerfiles.  
+It demonstrates **fundamental Docker concepts**, Dockerfile instructions, and container management commands with practical examples.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Dockerfile Instructions](#dockerfile-instructions)
+- [Dockerfile Example](#dockerfile-example)
 - [Docker CLI Commands](#docker-cli-commands)
 - [How to Build and Run](#how-to-build-and-run)
 - [Additional Resources](#additional-resources)
@@ -18,81 +17,51 @@ This repository demonstrates **fundamental Docker concepts**, Dockerfile instruc
 
 ## Overview
 
-Docker allows developers to package applications and dependencies into **containers**, ensuring portability and consistency across environments. This repository provides examples of Dockerfiles and Docker commands for beginners.
+Docker allows developers to package applications and dependencies into **containers**, ensuring portability and consistency across environments.  
+This repository provides examples of Dockerfiles and Docker commands for beginners.
 
 ---
 
-## Dockerfile Instructions
+## Dockerfile Example
 
-Below are the common Dockerfile instructions demonstrated in this repository:
+Here’s a **complete example Dockerfile** demonstrating all the instructions used in this repository:
 
-### `FROM`
-Specifies the base image:
 ```dockerfile
+# Use a base image
 FROM almalinux:9
-RUN
 
-Executes commands during image build:
-
+# Install nginx
 RUN dnf install -y nginx
 
-COPY
+# Remove default index.html (optional)
+RUN rm -rf /usr/share/nginx/html/index.html
 
-Copies files from host to container:
-
+# Copy custom index.html to container
 COPY index.html /usr/share/nginx/html/index.html
 
-CMD
-
-Specifies default container command:
-
-CMD ["nginx", "-g", "daemon off;"]
-
-LABEL
-
-Adds metadata to the image:
-
+# Set metadata
 LABEL maintainer="Mohammad Syed" version="1.0"
 
-EXPOSE
-
-Declares container ports:
-
-EXPOSE 80
-
-ENV
-
-Sets environment variables:
-
+# Set environment variable
 ENV APP_ENV=production
 
-WORKDIR
-
-Sets working directory for subsequent commands:
-
+# Set working directory
 WORKDIR /app
 
-ENTRYPOINT
+# Expose port
+EXPOSE 80
 
-Defines container executable:
+# Define default command
+CMD ["nginx", "-g", "daemon off;"]
 
+# Set entrypoint
 ENTRYPOINT ["nginx"]
 
-ARG
-
-Defines build-time variables:
-
+# Build-time argument
 ARG VERSION=1.0
 
-ONBUILD
-
-Instructions to run when this image is used as a base:
-
+# Instructions for child images
 ONBUILD COPY . /app
 
-USER
-
-Sets the user for container processes:
-
+# Set user
 USER nginx
-
